@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual do Pensador - Landing Page</title>
+    <!-- Importando ícones (FontAwesome) -->
+    <link rel="stylesheet" href="img/Captura de tela 2026-01-24 232415.png" type="image/jpeg">
+    
+    <style>
+        /* --- RESET BÁSICO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- CORES --- */
+        :root {
+            --primary-orange: #f39c12;
+            --gradient-orange: linear-gradient(to right, #f1c40f, #e67e22);
+            --dark-bg: #2d2d2d;
+            --text-grey: #555;
+        }
+
+        /* --- BOTÃO (CTA) --- */
+        .btn-cta {
+            display: inline-block;
+            background: var(--gradient-orange);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+            transition: transform 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.6);
+        }
+
+        /* --- SEÇÃO 1: HERO (PRETA) --- */
+        .hero {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image img {
+            max-width: 300px;
+            width: 100%;
+            box-shadow: -10px 10px 20px rgba(0,0,0,0.5);
+            /* Substitua a imagem abaixo pela capa do seu livro */
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .hero-text h1 {
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* --- SEÇÃO 2: O QUE VAI APRENDER --- */
+        .features {
+            padding: 60px 0 20px 0;
+            text-align: center;
+            background: white;
+        }
+
+        .features h2 {
+            font-size: 1.8rem;
+            color: #444;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .features-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            padding: 20px;
+        }
+
+        .icon-circle {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            color: white;
+            font-size: 2.5rem;
+            border: 4px solid #fff;
+            box-shadow: 0 0 0 2px var(--primary-orange);
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: var(--text-grey);
+        }
+
+        /* Divisória Curva (Onda) */
+        .wave-divider {
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            margin-top: 20px;
+        }
+        .wave-divider svg {
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 50px;
+        }
+        .wave-divider .shape-fill {
+            fill: #2d2d2d; /* Cor da linha preta */
+        }
+
+        /* --- SEÇÃO 3: QUEM É VOCÊ (BIO) --- */
+        .bio {
+            padding: 60px 0;
+            position: relative;
+        }
+        
+        /* Faixa decorativa preta fina acima da bio */
+        .bio::before {
+            content: "";
+            display: block;
+            height: 20px;
+            background: #2d2d2d;
+            width: 100%;
+            position: absolute;
+            top: -20px;
+            z-index: -1;
+        }
+
+        .bio-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap-reverse; /* Em mobile, imagem vai pra cima se quiser, ou mantém normal */
+        }
+
+        .bio-text {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+
+        .bio-text h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .bio-text p {
+            color: var(--text-grey);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .bio-image-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: var(--gradient-orange); /* Fundo laranja quadrado */
+        }
+
+        .bio-image-wrapper img {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-height: 100%; /* Ajuste conforme sua imagem recortada */
+            width: auto;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #999;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.8rem;
+            border-top: 4px solid #fff; /* Pequena separação branca */
+        }
+
+        /* --- MEDIA QUERIES (Celular) --- */
+        @media (max-width: 768px) {
+            .hero-content, .bio-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-image img {
+                max-width: 200px;
+            }
+
+            .bio-image-wrapper {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SEÇÃO 1: HERO -->
+    <section class="hero">
+        <div class="container hero-content">
+            <!-- Coluna Esquerda: Imagem do Livro -->
+            <div class="hero-image">
+                <!-- SUBSTITUA PELO SEU LIVRO -->
+                <img src="img/Captura de tela 2026-01-24 232415.png" alt="Manual Pense">
+            </div>
+
+            <!-- Coluna Direita: Texto e Botão -->
+            <div class="hero-text">
+                <h1>Acesse Grátis a 12 regras que irão mudar sua vida!</h1>
+                <p>Tenha em suas mãos o maior manual de desenvolvimento pessoal da internet e transforme a sua vida em abundância da noite para o dia.</p>
+                <a href="img/12-Regras-para-a-vida-Jordan-B.-Peterson.pdf" target="_blank" class="pdf-btn">
+    📘 Ler PDF – 12 Regras para a Vida
+</a>
+
+<style>
+.pdf-btn {
+    display: inline-block;
+    padding: 14px 26px;
+    background-color: #323335;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+}
+.pdf-btn:hover {
+    background-color: #f59e0b;
+    color: #37383a;
+}
+</style>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: CARACTERÍSTICAS -->
+    <section class="features">
+        <div class="container">
+            <h2>O que você vai aprender:</h2>
+            
+            <div class="features-grid">
+                <!-- Item 1 -->
+                <div class="feature-item">
+                    <div class="icon-circle">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <p>Como gerir o seu tempo, acabando com a falta de produtividade e eliminando o efeito multi tarefa da sua vida!</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="feature-item">
+                    <div class="icon-circle">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <p>Comparar-se constantemente com os outros enfraquece a alma; o crescimento real acontece quando você se compara com quem foi ontem.</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="feature-item">
+                    <div class="icon-circle">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <p>Buscar significado é mais poderoso do que buscar felicidade, porque o sentido sustenta o ser humano mesmo nos momentos mais difíceis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIVISÓRIA ONDULADA (SVG) -->
+    <div class="wave-divider">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+            <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
+            <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+        </svg>
+    </div>
+
+    <!-- SEÇÃO 3: BIO -->
+    <section class="bio">
+        <div class="container bio-content">
+            <!-- Texto Esquerda -->
+            <div class="bio-text">
+                <h2>Quem é você?</h2>
+                <p>A Wintoday surgiu com o objetivo de levar a disciplina e a motivação para todos que necessitam!</p>
+                <p>Esse produto, com toda certeza, irá ajudar a todos vocês concertar diversos hábitos e crenças ruins. Acreditem no processo! WinToday!</p>
+            </div>
+
+            <!-- Imagem Direita -->
+            <div class="bio-image-wrapper">
+                <!-- SUBSTITUA PELA SUA FOTO (Recortada/PNG transparente fica melhor) -->
+                <img src="img/Wintoday.jpeg" alt="Foto do Autor">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>Copyright © 2022. Todos os Direitos Reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
